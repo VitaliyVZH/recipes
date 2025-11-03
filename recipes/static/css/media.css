@@ -12,4 +12,10 @@
   .swiper-slide-prev {
     width: 45%;
   }
+
+/* Адаптивность для вертикального layout */
+  .recipe-content.vertical-layout {
+      grid-template-columns: 1fr;
+      gap: 30px;
+  }
 }

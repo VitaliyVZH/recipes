@@ -1,10 +1,117 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>{% block title %}Рецепты кошечки{% endblock %}</title>
+
+    <!-- CSS стили -->
+    {% block css %}
+        <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+        <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    {% endblock %}
+
+    <link rel="stylesheet" href="{% static 'libraries/swiper/swiper-bundle.min.css' %}">
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon-180x180.png' %}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}">
 </head>
-<body>
+
+<body class="body">
+    <header class="header">
+        <div class="container">
+            <div class="header__nav">
+                <a href="{% url 'main_app:recipes' %}" class="header__logo-link">
+                    <img class="logo__img" src="{% static 'img/logo.png' %}" alt="Логотип сайта">
+                </a>
+                {% if user.is_authenticated %}
+                    <a class="header__link" href="{% url 'accounts:logout' %}">Выйти</a>
+                {% else %}
+                    <a class="header__link" href="{% url 'accounts:login' %}">Войти</a>
+                {% endif %}
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="recipe-detail">
+            <div class="recipe-detail__container">
+                <!-- Заголовок рецепта -->
+                <h1 class="recipe-title">{{ recipe.title }}</h1>
+                <div class="recipe-detail__block-links">
+                    <a class="recipe-update" href="">РЕДАКТИРОВАТЬ РЕЦЕПТ</a>
+                    <a class="recipe-delete" href="">УДАЛИТЬ РЕЦЕПТ</a>
+                </div>
+
+                <!-- Основной контент с разным расположением в зависимости от формата -->
+            </div>
+
+        <div class="recipe-content {% if recipe.format_video == 'V' %}vertical-layout{% else %}horizontal-layout{% endif %}">
+
+        <!-- Блок с видео -->
+        <div class="video-section">
+            <div class="video-container {% if recipe.format_video == 'V' %}vertical-video{% else %}horizontal-video{% endif %}">
+                <video
+                    controls
+                    preload="metadata"
+                    poster="{% if recipe.video.preview %}{{ recipe.video.preview.url }}{% endif %}"
+                    class="recipe-video"
+                    id="recipeVideo">
+                    <source src="{{ recipe.video.video_file.url }}" type="video/mp4">
+                    Ваш браузер не поддерживает видео тег.
+                </video>
+            </div>
+        </div>
+
+        <!-- Блок с заметками и изображением -->
+        <div class="notes-section">
+            {% if recipe.note %}
+                <!-- Изображение заметки (если есть) -->
+                {% if recipe.note.image %}
+                <div class="note-image-container">
+                    <img src="{{ recipe.note.image.src.url }}"
+                         alt="Изображение к рецепту"
+                         class="note-image">
+                </div>
+                {% endif %}
+
+                <!-- Текст заметки -->
+                {% if recipe.note.description %}
+                <div class="note-description">
+                    <h3 class="note-title">Заметки к рецепту</h3>
+                    <div class="note-text">
+                        {{ recipe.note.description|linebreaks }}
+                    </div>
+                </div>
+                {% endif %}
+            {% else %}
+                <div class="no-notes">
+                    <p>Заметок к этому рецепту пока нет</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Дополнительная информация -->
+    <div class="recipe-meta">
+        <div class="meta-item">
+            <span class="meta-label">Рецепт создан:</span>
+            <span class="meta-value">{{ recipe.created_at|date:"d.m.Y" }}</span>
+        </div>
+        {% if recipe.created_at != recipe.update_at %}
+        	<div class="meta-item">
+            <span class="meta-label">Рецепт редактирован:</span>
+            <span class="meta-value">{{ recipe.updated_at|date:"d.m.Y" }}</span>
+        </div>
+        {% endif %}
+    </div>
+</div>
+    </main>
 
 </body>
 </html>

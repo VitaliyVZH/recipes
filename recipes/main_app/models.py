@@ -18,42 +18,6 @@ class TimeStampedModel(models.Model):
         abstract = True
 
 
-class Color(models.Model):
-    """Цветовая палитра"""
-    title = models.CharField(
-        'Название цвета',
-        max_length=100,
-        help_text='Укажите название цвета'
-    )
-    hex_code = models.CharField(
-        'HEX код цвета',
-        max_length=7,
-        help_text='Укажите HEX код цвета',
-        default='#FF6B6B'
-    )
-
-    class Meta:
-        verbose_name = 'Цвет'
-        verbose_name_plural = 'Цвета'
-        db_table = 'color'
-
-    def __str__(self):
-        return f'{self.title} {self.hex_code}'
-
-
-def get_default_color():
-    """Функция возвращает дефолтный цвет"""
-    try:
-        # Пытаемся найти цвет с определенным ID или названием
-        return Color.objects.get(hex_code='#FF6B6B')
-    except Color.DoesNotExist:
-        # Если дефолтного цвета нет, создаем его
-        return Color.objects.create(
-            title='Красный (по умолчанию)',
-            hex_code='#FF6B6B'
-        )
-
-
 class Image(models.Model):
     """Модель изображения"""
 
@@ -119,6 +83,20 @@ class Note(models.Model):
 
 class Recipe(TimeStampedModel):
     """Модель рецептов"""
+
+    FORMAT = [
+        ('G', 'Горизонтальное'),
+        ('V', 'Вертикальное'),
+    ]
+
+    format_video = models.CharField(
+        'Формат фидео',
+        max_length=50,
+        choices=FORMAT,
+        default='V',
+        help_text='Выберете формат видео (Вертикальное/Горизонтальное)'
+    )
+
     title = models.CharField(
         'Название рецепта',
         max_length=250,
@@ -129,13 +107,6 @@ class Recipe(TimeStampedModel):
         unique=True,
         db_index=True,
         verbose_name='слаг (автоматически)'
-    )
-    color = models.ForeignKey(
-        Color,
-        verbose_name='Цвет рецепта',
-        on_delete=models.SET(get_default_color),
-        blank=True,
-        null=True,
     )
 
     video = models.OneToOneField(

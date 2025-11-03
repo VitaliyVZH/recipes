@@ -55,7 +55,7 @@
                 {% for recipe in recipes %}
                     <div class="swiper-slide">
                         <div class="base__items">
-                            <a class="blog__link-img" href="#">
+                            <a class="blog__link-img" href="{% url 'main_app:recipe_detail' slug=recipe.slug %}">
                                 <img class="blog__img" src="{{ recipe.video.preview.url }}" alt="{{ recipe.title }}" loading="lazy">
                             </a>
                             <div class="recipe__name">{{ recipe.title|upper }}</div>
