@@ -1,0 +1,81 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Рецепты кошечки{% endblock %}</title>
+
+    <!-- CSS стили -->
+    {% block css %}
+        <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+        <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    {% endblock %}
+
+    <link rel="stylesheet" href="{% static 'libraries/swiper/swiper-bundle.min.css' %}">
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon-180x180.png' %}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}">
+</head>
+
+<body class="body">
+<header class="header">
+    <div class="container">
+        <div class="header__nav">
+            <a href="{% url 'main_app:recipes' %}" class="header__logo-link">
+                <img class="logo__img" src="{% static 'img/logo.png' %}" alt="Логотип сайта">
+            </a>
+            {% if user.is_authenticated %}
+                <a class="header__link" href="{% url 'accounts:logout' %}">Выйти</a>
+            {% else %}
+                <a class="header__link" href="{% url 'accounts:login' %}">Войти</a>
+            {% endif %}
+
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="base">
+        <div class="container">
+            <div class="base__container">
+                <h1 class="base__title">КОШЕЧКИНЫ РЕЦЕПТЫ</h1>
+                <a class="new__recipes" href="#">НОВЫЙ РЕЦЕПТ</a>
+            </div>
+
+        </div>
+        <!-- Slider main container -->
+        <div class="swiper">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper">
+                <!-- Slides -->
+                {% for recipe in recipes %}
+                    <div class="swiper-slide">
+                        <div class="base__items">
+                            <a class="blog__link-img" href="#">
+                                <img class="blog__img" src="{{ recipe.video.preview.url }}" alt="{{ recipe.title }}" loading="lazy">
+                            </a>
+                            <div class="recipe__name">{{ recipe.title|upper }}</div>
+                            <div class="recipe__create">{{ recipe.created_at|date:"M j Y" }}</div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+{#            <div class="swiper-button-prev"></div>#}
+{#            <div class="swiper-button-next"></div>#}
+            <div class="custom-prev"></div>
+            <div class="custom-next"></div>
+        </div>
+    </section>
+</main>
+
+<!-- Подключение JavaScript -->
+<script src="{% static 'libraries/swiper/swiper-bundle.min.js' %}"></script>
+<script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

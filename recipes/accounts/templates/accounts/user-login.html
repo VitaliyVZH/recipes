@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Вход в аккаунт{% endblock %}</title>
+
+    <!-- CSS стили -->
+    {% block css %}
+        <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+        <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+        <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
+    {% endblock %}
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'img/apple-touch-icon-180x180.png' %}">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}">
+</head>
+
+<body class="body">
+<header class="header">
+    <div class="container">
+        <div class="header__nav">
+            <a href="{% url 'main_app:recipes' %}" class="header__logo-link login__link">
+                <img class="logo__img" src="{% static 'img/logo.png' %}" alt="Логотип сайта">
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="base">
+        <div class="container">
+            <h1 class="login__title">Вход в аккаунт</h1>
+            <form action="" method="post" class="login__form">
+                {% csrf_token %}
+
+                {% if error %}
+                    <p class="login__error">
+                      {{ error }}
+                    </p>
+                {% endif %} 
+
+                <p class="login__p-username">
+                   <label class="login__lablel-username" for="username">Логин пользователя</label>
+                    <input class="login__i-username" type="text" id="username" name="username" required>
+                </p>
+
+                <p class="login__p-password">
+                   <label class="login__lablel-password" for="password">Пароль пользователя</label>
+                    <input class="login__i-password" type="password" id="password" name="password" required>
+                </p>
+
+                <button class="login__form-button" type="submit">Отправить</button>
+            </form>
+        </div>
+
+    </section>
+</main>
+
+</body>
+</html>

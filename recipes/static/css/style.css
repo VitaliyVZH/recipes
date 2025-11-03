@@ -1,0 +1,573 @@
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:root {
+    --mint: #55b7a1;
+
+}
+
+img {
+  width: 100%;
+}
+
+.scroll-smooth {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  min-width: 320px;
+  color: black;
+  line-height: 1.2;
+}
+
+.container {
+  max-width: 1320px;
+  padding: 0 50px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+
+.list-reset {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flex {
+  display: flex;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+
+* {
+  transition: all 0.2s linear;
+}
+
+.btn {
+  /* display: block; */
+  cursor: pointer;
+  background-color: inherit;
+  border: none;
+  appearance: none;
+  color: inherit;
+}
+
+.btn:focus-visible {
+  outline: none;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Header */
+.header {
+  display: flex;
+  width: 100%;
+  height: 100px;
+  background-color: rgba(210, 100, 110, 0.2);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header__nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 26px;
+  padding-bottom: 10px;
+  width: 100%;
+  position: relative;
+}
+
+/* Логотип по центру */
+.header__logo-link {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+}
+
+.header__logo-link:hover .logo__img {
+  width: 230px;
+  transition: width 0.4s ease;
+}
+
+.logo__img {
+  width: 200px;
+}
+
+.header__link {
+  margin-left: auto;
+
+  text-decoration: none;
+  color: #8b5a51;
+  font-family: 'Suisse Works', sans-serif;
+  font-weight: 700;
+  padding: 12px 24px;
+  border: 2px solid #d4a096;
+  border-radius: 25px;
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+.header__link:hover {
+  background-color: #fff;
+  color: #7a4a42;
+  border-color: #c08a80;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 90, 81, 0.2);
+}
+
+.base {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.base__container {
+  display: flex;
+  margin-bottom: 30px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.base__title {
+  font-family: 'Bubble Sans', sans-serif;
+  color: var(--mint);
+  font-weight: 900;
+}
+
+.new__recipes {
+  position: relative;
+  font-family: 'Savate', sans-serif;
+  color: var(--mint);
+  font-weight: 300;
+  font-size: 12px;
+  padding: 6px 0;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  /*letter-spacing: 0.3px;*/
+}
+
+.new__recipes::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--mint);
+  transition: width 0.5s ease;
+}
+
+.new__recipes:hover::before {
+  width: 100%;
+  transition: all 0.5s ease;
+}
+
+.swiper {
+  width: 100vw; /* На всю ширину viewport */
+  height: 100%;
+  margin-left: -5%; /* Компенсируем отступы */
+  padding: 0 10%; /* По 10% с каждой стороны для выступающих частей */
+  overflow: visible;
+}
+
+.swiper-wrapper {
+  overflow: visible;
+}
+
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 16%; /* (80% видимой области) / 5 слайдов */
+  margin: 0 1%;
+  transition: all 0.3s ease;
+}
+
+.swiper-slide-active {
+  transform: scale(1.05);
+}
+
+/* Стили для стрелок навигации */
+.swiper-button-prev,
+.swiper-button-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: var(--mint);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(85, 183, 161, 0.3);
+    z-index: 10;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.swiper-button-prev {
+    left: 10px;
+}
+
+.swiper-button-next {
+    right: 10px;
+}
+
+.custom-prev,
+.custom-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: var(--mint);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(85, 183, 161, 0.3);
+    z-index: 10;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.custom-prev {
+    left: 10px;
+}
+
+.custom-next {
+    right: 10px;
+}
+
+/* Иконки */
+.custom-prev::after,
+.custom-next::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    border-top: 3px solid white;
+    border-right: 3px solid white;
+    transition: all 0.3s ease;
+}
+
+.custom-prev::after {
+    transform: translate(-40%, -50%) rotate(-135deg);
+}
+
+.custom-next::after {
+    transform: translate(-60%, -50%) rotate(45deg);
+}
+
+/* Эффект при наведении */
+.custom-prev:hover,
+.custom-next:hover {
+    background: #4aa591;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(85, 183, 161, 0.5);
+}
+
+.custom-prev:hover::after,
+.custom-next:hover::after {
+    border-top-color: #fff;
+    border-right-color: #fff;
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.custom-prev:hover::after {
+    transform: translate(-40%, -50%) rotate(-135deg) scale(1.1);
+}
+
+.custom-next:hover::after {
+    transform: translate(-60%, -50%) rotate(45deg) scale(1.1);
+}
+
+/* Эффект при клике (active) */
+.custom-prev:active,
+.custom-next:active {
+    transform: translateY(-50%) scale(0.95);
+    box-shadow: 0 2px 8px rgba(85, 183, 161, 0.4);
+    background: #3d8a7a;
+    transition: all 0.1s ease;
+}
+
+.custom-prev:active::after,
+.custom-next:active::after {
+    transform: translate(-50%, -50%) scale(0.9);
+    border-top-color: #f0f0f0;
+    border-right-color: #f0f0f0;
+}
+
+.custom-prev:active::after {
+    transform: translate(-40%, -50%) rotate(-135deg) scale(0.9);
+}
+
+.custom-next:active::after {
+    transform: translate(-60%, -50%) rotate(45deg) scale(0.9);
+}
+
+/* Отключенное состояние */
+.custom-prev.swiper-button-disabled,
+.custom-next.swiper-button-disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: translateY(-50%) scale(1);
+    background: #cccccc;
+    box-shadow: none;
+}
+
+.custom-prev.swiper-button-disabled:hover,
+.custom-next.swiper-button-disabled:hover {
+    transform: translateY(-50%) scale(1);
+    background: #cccccc;
+    box-shadow: none;
+}
+
+.custom-prev.swiper-button-disabled::after,
+.custom-next.swiper-button-disabled::after {
+    border-top-color: #999;
+    border-right-color: #999;
+}
+
+/* Отключенное состояние */
+.swiper-button-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: translateY(-50%) scale(1);
+}
+
+
+.base__items {
+  padding: 12px;
+  height: 100%;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.base__items:hover {
+  transform: scale(1.05);
+}
+
+.blog__img {
+  display: block;
+  margin-bottom: 20px;
+  height: 400px;
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  transition: all 0.3s ease;
+}
+
+.blog__link-img {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/*.blog__link-img:hover .blog__img {*/
+/*  transform: scale(1.05);*/
+/*  filter: brightness(1.1);*/
+/*  box-shadow: 0 6px 15px rgba(85, 183, 161, 0.2);*/
+/*}*/
+
+.recipe__name {
+  margin-bottom: 15px;
+  text-align: left;
+  font-family: 'Bubble Sans', sans-serif;
+  font-size: 18px;
+  color: var(--mint);
+}
+
+.recipe__create {
+  text-align: left;
+  font-family: 'Savate', sans-serif;
+  font-weight: 200;
+  font-size: 12px;
+  color: var(--mint);
+}
+
+
+/*login*/
+
+.login__link {
+  top: 15px;
+}
+
+.login__title {
+    text-align: center;
+    color: var(--mint);
+    font-family: 'Bubble Sans', sans-serif;
+    font-weight: 700;
+    margin-bottom: 35px;
+    font-size: 26px;
+    position: relative;
+}
+
+.login__error {
+    background: #ffe6e6;
+    color: #d63031;
+    padding: 14px 16px 14px 45px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    border: 1px solid #ffcccc;
+    position: relative;
+    box-shadow: 0 3px 10px rgba(214, 48, 49, 0.1);
+}
+
+.login__error::before {
+    content: '!';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background: #d63031;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.login__title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--mint);
+    border-radius: 2px;
+}
+
+.login__form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login__p-username,
+.login__p-password {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.login__lablel-username,
+.login__lablel-password {
+    display: block;
+    margin-bottom: 10px;
+    color: #555;
+    font-family: 'Savate', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+}
+
+.login__i-username,
+.login__i-password {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #f0f0f0;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.login__i-username:focus,
+.login__i-password:focus {
+    outline: none;
+    border-color: var(--mint);
+    background: white;
+    box-shadow: 0 5px 20px rgba(85, 183, 161, 0.15);
+    transform: translateY(-2px);
+}
+
+.login__p-username:focus-within .login__lablel-username,
+.login__p-password:focus-within .login__lablel-password {
+    color: var(--mint);
+}
+
+.login__form-button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--mint), #4aa591);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Savate', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.login__form-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.login__form-button:hover::before {
+    left: 100%;
+}
+
+.login__form-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(85, 183, 161, 0.4);
+}
+
+.login__form-button:active {
+    transform: translateY(-1px);
+}

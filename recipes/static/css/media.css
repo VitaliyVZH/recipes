@@ -1,0 +1,15 @@
+/* Для мобильных устройств */
+@media (max-width: 768px) {
+  .swiper-slide {
+    width: 40%;
+  }
+
+  .swiper-slide-active {
+    width: 60%;
+  }
+
+  .swiper-slide-next,
+  .swiper-slide-prev {
+    width: 45%;
+  }
+}

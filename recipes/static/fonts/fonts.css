@@ -1,0 +1,97 @@
+@font-face {
+    font-family: 'Savate';
+    src: url('../fonts/Savate-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Bubble Sans';
+    src: url('../fonts/bubble sans.woff') format('woff'),
+         url('../fonts/bubble sans.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    font-stretch: normal;
+    font-variant: normal;
+}
+
+@font-face {
+    font-family: 'Blazma';
+    src: url('../fonts/Blazma-Regular.woff') format('woff'),
+         url('../fonts/Blazma-Regular.ttf') format('ttf');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    font-stretch: normal;
+    font-variant: normal;
+}
+
+
+
+@font-face {
+    font-family: 'Suisse Works';
+    src: url('../fonts/Suisse Works Bold.woff2') format('woff2'),
+         url('../fonts/Suisse Works Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    font-stretch: normal;
+    font-variant: normal;
+}
+
+@font-face {
+  font-family: 'YsabeauSC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/YsabeauSC-SemiBold_7.woff2") format("woff2"),
+    url("../fonts/YsabeauSC-SemiBold_7.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/Montserrat-Regular.woff2") format("woff2"),
+    url("../fonts/Montserrat-Regular.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/Montserrat-Medium.woff2") format("woff2"),
+    url("../fonts/Montserrat-Medium.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/Montserrat-Bold.woff2") format("woff2"),
+    url("../fonts/Montserrat-Bold.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../fonts/Montserrat-Light.woff2") format("woff2"),
+    url("../fonts/Montserrat-Light.woff") format("woff");
+}
+
+@font-face {
+  font-family: 'arial';
+  src:
+    local('Arial-medium'),
+    url("../fonts/ArialM.woff2") format("woff2"),
+    url("../fonts/ArialM.woff") format('woff');
+  font-weight: 500;
+  font-display: swap;
+}
