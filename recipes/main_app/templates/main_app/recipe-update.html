@@ -1,0 +1,84 @@
+<!-- main_app/templates/main_app/recipe-update.html -->
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block content %}
+    <div class="recipe-update">
+        <div class="container">
+            <div class="recipe-update__header">
+                <h1>Редактирование рецепта "{{ recipe.title }}"</h1>
+                <a href="{% url 'main_app:recipe_detail' slug=recipe.slug %}" class="btn-back">
+                    ← Вернуться к рецепту
+                </a>
+            </div>
+
+            <!-- Отладочная информация -->
+            {% if debug %}
+            <div style="background: #f8f9fa; padding: 10px; margin-bottom: 20px; border-left: 4px solid #007bff;">
+                <strong>Отладка:</strong><br>
+                Note: {{ recipe.note }}<br>
+                Note ID: {{ recipe.note.id }}<br>
+                {% if recipe.note and recipe.note.image %}
+                    Image: {{ recipe.note.image.src.url }}<br>
+                {% endif %}
+                Video: {{ recipe.video }}
+            </div>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Отображение ошибок форм -->
+                {% if form.errors or note_form.errors or image_form.errors or video_form.errors %}
+                <div class="form-errors" style="background: #f8d7da; color: #721c24; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+                    <h3>Пожалуйста, исправьте ошибки:</h3>
+                    {% if form.errors %}
+                        <strong>Основная форма:</strong> {{ form.errors }}
+                    {% endif %}
+                    {% if note_form.errors %}
+                        <strong>Заметка:</strong> {{ note_form.errors }}
+                    {% endif %}
+                    {% if image_form.errors %}
+                        <strong>Изображение:</strong> {{ image_form.errors }}
+                    {% endif %}
+                    {% if video_form.errors %}
+                        <strong>Видео:</strong> {{ video_form.errors }}
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <!-- Форма основного рецепта -->
+                <div class="form-section">
+                    <h2>Основная информация</h2>
+                    {{ form.as_p }}
+                </div>
+
+                <!-- Форма видео -->
+                <div class="form-section">
+                    <h2>Видео</h2>
+                    {{ video_form.as_p }}
+                    {% if recipe.video and recipe.video.video_file %}
+                        <p>Текущий файл: <a href="{{ recipe.video.video_file.url }}">{{ recipe.video.video_file.name }}</a></p>
+                    {% endif %}
+                </div>
+
+                <!-- Форма заметки и изображения -->
+                <div class="form-section">
+                    <h2>Заметка и Фото</h2>
+                    {{ note_form.as_p }}
+                    {{ image_form.as_p }}
+
+                    {% if recipe.note and recipe.note.image and recipe.note.image.src %}
+                        <p>Текущее фото заметки:</p>
+                        <img src="{{ recipe.note.image.src.url }}" alt="Текущее изображение" style="max-width: 200px;">
+                    {% endif %}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Сохранить изменения</button>
+                    <a href="{% url 'main_app:recipe_detail' slug=recipe.slug %}" class="btn-cancel">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

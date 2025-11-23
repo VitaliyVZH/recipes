@@ -1,0 +1,41 @@
+<!-- main_app/templates/main_app/recipe_confirm_delete.html -->
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="recipe-delete-confirm">
+    <div class="container">
+        <div class="delete-confirm-container">
+            <h1 class="delete-title">Подтверждение удаления</h1>
+
+            <div class="delete-warning">
+                <div class="warning-icon">⚠️</div>
+                <p class="warning-text">Вы уверены, что хотите удалить рецепт <strong>"{{ object.title }}"</strong>?</p>
+                <p class="warning-subtext">Это действие нельзя отменить. Все данные рецепта, включая видео, заметки и изображения, будут безвозвратно удалены.</p>
+            </div>
+
+            <div class="recipe-preview">
+                <h3>Рецепт для удаления:</h3>
+                <div class="preview-content">
+                    <p><strong>Название:</strong> {{ object.title }}</p>
+                    <p><strong>Дата создания:</strong> {{ object.created_at|date:"d.m.Y" }}</p>
+                    {% if object.video %}
+                        <p><strong>Видео:</strong> Есть</p>
+                    {% endif %}
+                    {% if object.note %}
+                        <p><strong>Заметка:</strong> Есть</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <form method="post" class="delete-form">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger">Да, удалить рецепт</button>
+                    <a href="{% url 'main_app:recipe_detail' slug=object.slug %}" class="btn btn-cancel">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

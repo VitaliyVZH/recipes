@@ -7,7 +7,8 @@ def login_view(request: HttpRequest) -> HttpResponse:
     if request.method == 'GET':
         if request.user.is_authenticated:
             return redirect('main_app:recipes')
-        return render(request, 'accounts/user-login.html')
+        return render(request, 'accounts/user-login.html',
+                      {'title': 'Вход в аккаунт'})
 
     username = request.POST['username']
     password = request.POST['password']
@@ -18,7 +19,10 @@ def login_view(request: HttpRequest) -> HttpResponse:
         login(request, user)
         return redirect('main_app:recipes')
 
-    return render(request, 'accounts/user-login.html', {'error': 'Пароль или логин неверны'})
+    return render(request, 'accounts/user-login.html', {
+        'error': 'Пароль или логин неверны',
+        'title': 'Вход в аккаунт'
+    })
 
 
 def logout_view(request: HttpRequest) -> HttpResponse:

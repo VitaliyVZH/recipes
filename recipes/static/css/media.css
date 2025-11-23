@@ -18,4 +18,44 @@
       grid-template-columns: 1fr;
       gap: 30px;
   }
+
+  .recipe-delete-confirm {
+      padding: 20px 0;
+  }
+
+  .delete-confirm-container {
+      padding: 25px;
+      margin: 0 15px;
+  }
+
+  .delete-title {
+      font-size: 1.7rem;
+  }
+
+  .form-actions {
+      flex-direction: column;
+  }
+
+  .btn {
+  width: 100%;
+  }
+
+  .recipe-update__header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+    .recipe-update__header h1 {
+    font-size: 2rem;
+    }
+
+    .form-actions {
+    flex-direction: column;
+    }
+
+    .btn-submit,
+    .btn-cancel {
+    width: 100%;
+    padding: 14px 30px;
+    }
 }

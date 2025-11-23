@@ -1,0 +1,49 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+    <title>{% block title %}Рецепты кошечки{% endblock %}</title>
+
+    <!-- CSS стили -->
+    {% block css %}
+        <link rel="stylesheet" href="{% static 'libraries/swiper/swiper-bundle.min.css' %}">
+    {% endblock %}
+
+{% block content %}
+	<section class="base">
+        <div class="container">
+            <div class="base__container">
+                <h1 class="base__title">КОШЕЧКИНЫ РЕЦЕПТЫ</h1>
+                <a class="new__recipes" href="#">НОВЫЙ РЕЦЕПТ</a>
+            </div>
+
+        </div>
+        <!-- Slider main container -->
+        <div class="swiper">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper">
+                <!-- Slides -->
+                {% for recipe in recipes %}
+                    <div class="swiper-slide">
+                        <div class="base__items">
+                            <a class="blog__link-img" href="{% url 'main_app:recipe_detail' slug=recipe.slug %}">
+                                <img class="blog__img" src="{{ recipe.video.preview.url }}" alt="{{ recipe.title }}" loading="lazy">
+                            </a>
+                            <div class="recipe__name">{{ recipe.title|upper }}</div>
+                            <div class="recipe__create">{{ recipe.created_at|date:"M j Y" }}</div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+{#            <div class="swiper-button-prev"></div>#}
+{#            <div class="swiper-button-next"></div>#}
+            <div class="custom-prev"></div>
+            <div class="custom-next"></div>
+        </div>
+    </section>
+{% endblock %}
+
+<!-- Подключение JavaScript -->
+{% block js %}
+	<script src="{% static 'libraries/swiper/swiper-bundle.min.js' %}"></script>
+{% endblock %}

@@ -38,6 +38,19 @@ class Image(models.Model):
 class Video(TimeStampedModel):
     """Модель для хранения видеофайлов"""
 
+    FORMAT = [
+        ('G', 'Горизонтальное'),
+        ('V', 'Вертикальное'),
+    ]
+
+    format_video = models.CharField(
+        'Формат фидео',
+        max_length=50,
+        choices=FORMAT,
+        default='V',
+        help_text='Выберете формат видео (Вертикальное/Горизонтальное)'
+    )
+
     video_file = models.FileField(
         'Видеофайл',
         upload_to='videos/%Y/%m/%d/',
@@ -83,19 +96,6 @@ class Note(models.Model):
 
 class Recipe(TimeStampedModel):
     """Модель рецептов"""
-
-    FORMAT = [
-        ('G', 'Горизонтальное'),
-        ('V', 'Вертикальное'),
-    ]
-
-    format_video = models.CharField(
-        'Формат фидео',
-        max_length=50,
-        choices=FORMAT,
-        default='V',
-        help_text='Выберете формат видео (Вертикальное/Горизонтальное)'
-    )
 
     title = models.CharField(
         'Название рецепта',

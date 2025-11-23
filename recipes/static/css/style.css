@@ -94,13 +94,6 @@ p {
   background-color: rgba(210, 100, 110, 0.2);
 }
 
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
 .header__nav {
   display: flex;
   justify-content: center;
@@ -423,6 +416,10 @@ p {
 
 /*login*/
 
+.recipe-login {
+    padding-top: 40px;
+}
+
 .header__login {
     margin-bottom: 110px;
 }
@@ -437,7 +434,7 @@ p {
     color: var(--mint);
     font-family: 'Bubble Sans', sans-serif;
     font-weight: 700;
-    margin-bottom: 35px;
+    margin-bottom: 50px;
     font-size: 26px;
     position: relative;
 }
@@ -580,9 +577,7 @@ p {
 
 /* Основные стили для деталей рецепта */
 .recipe-detail {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-bottom: 50px;
+  margin-bottom: 30px;
 }
 
 .recipe-detail__container {
@@ -592,9 +587,7 @@ p {
 }
 
 .recipe-title {
-    transform: translateX(-50%);
     text-align: center;
-    margin-left: 50%;
     color: var(--mint);
     font-size: 2.5rem;
     font-weight: 700;
@@ -629,14 +622,14 @@ p {
 /* Горизонтальное видео (16:9) */
 .video-container.horizontal-video {
     width: 100%;
-    padding-bottom: 56.25%; /* 16:9 соотношение */
+    padding-bottom: 45%;
 }
 
 /* Вертикальное видео (9:16) */
 .video-container.vertical-video {
     width: 100%;
     max-width: 400px;
-    padding-bottom: 177.78%; /* 9:16 соотношение */
+    padding-bottom: 100%;
 }
 
 .vertical-layout .video-container.vertical-video {
@@ -718,63 +711,39 @@ p {
   flex-direction: column;
 }
 
-.recipe-update {
-    position: relative;
+.recipe-detail__block-links a {
+
     font-family: 'Savate', sans-serif;
     color: var(--mint);
     font-weight: 300;
     font-size: 12px;
-    padding: 6px 0;
+    padding: 6px 0 7px 0;
     transition: all 0.3s ease;
-    display: inline-flex;
+    display: inline;
     align-items: center;
-    text-decoration: none;
 }
 
-.recipe-update::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--mint);
-  transition: width 0.5s ease;
-}
-
-.recipe-update:hover::before {
-  width: 100%;
-  transition: all 0.5s ease;
-}
-
-.recipe-delete {
+.recipe-detail__block-links a span {
   position: relative;
-  font-family: 'Savate', sans-serif;
-  color: var(--mint);
-  font-weight: 300;
-  font-size: 12px;
-  padding: 6px 0;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
+  padding-bottom: 2px;
 }
 
-.recipe-delete::before {
-  content: '';
+.recipe-detail__block-links a span::before {
+  content: "";
   position: absolute;
+
   bottom: 0;
   left: 0;
   width: 0;
-  height: 1px;
-  background: var(--mint);
-  transition: width 0.5s ease;
+  transition: width 0.4s ease;
+  border-bottom: var(--mint) 1px solid;
 }
 
-.recipe-delete:hover::before {
+.recipe-detail__block-links a:hover span::before {
+  transition: width 0.4s ease;
   width: 100%;
-  transition: all 0.5s ease;
 }
+
 
 .meta-item {
     display: flex;
@@ -810,4 +779,492 @@ p {
 /* Дополнительные улучшения */
 .video-section {
     position: relative;
+}
+
+/* main_app/static/main_app/css/recipe-update.css */
+.recipe-update {
+    background: linear-gradient(135deg, #f8f6f2 0%, #f5f2ec 100%);
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+.recipe-update h1 {
+    text-align: center;
+    color: #2c5530;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+.recipe-update h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, #a8d5ba, #7ab893);
+}
+
+.form-section {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(44, 85, 48, 0.08);
+    border: 1px solid #e8e6e1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(44, 85, 48, 0.12);
+}
+
+.form-section h2 {
+    color: #4a7c59;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    font-weight: 500;
+    border-bottom: 1px solid #e8f2ec;
+    padding-bottom: 12px;
+}
+
+/* Стили для форм */
+form p {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    color: #5a6c55;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="file"],
+textarea,
+select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #e8e6e1;
+    border-radius: 10px;
+    background: #faf9f7;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: #3a4a3e;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #7ab893;
+    box-shadow: 0 0 0 3px rgba(122, 184, 147, 0.15);
+    background: white;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Стили для файловых инпутов */
+input[type="file"] {
+    padding: 12px;
+    background: #faf9f7;
+    border: 2px dashed #c8d6c9;
+    transition: border-color 0.3s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #7ab893;
+}
+
+input[type="file"]::file-selector-button {
+    background: #7ab893;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-right: 12px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #5a9c77;
+    transform: translateY(-1px);
+}
+
+/* Стили для текущих файлов и изображений */
+.form-section p:not(:has(label)) {
+    color: #6a7a65;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    margin: 12px 0;
+    font-style: italic;
+}
+
+.form-section a {
+    color: #7ab893;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.form-section a:hover {
+    color: #5a9c77;
+    text-decoration: underline;
+}
+
+.form-section img {
+    border-radius: 10px;
+    border: 2px solid #e8f2ec;
+    box-shadow: 0 4px 12px rgba(44, 85, 48, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.form-section img:hover {
+    transform: scale(1.03);
+}
+
+/* Кнопка отправки */
+.btn-submit {
+    background: linear-gradient(135deg, #7ab893 0%, #5a9c77 100%);
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 40px auto 0;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(122, 184, 147, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-submit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(122, 184, 147, 0.4);
+    background: linear-gradient(135deg, #8bc8a4 0%, #6aac85 100%);
+}
+
+.btn-submit:hover::before {
+    left: 100%;
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .recipe-update {
+        padding: 20px 0;
+    }
+
+    .recipe-update h1 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    .form-section {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .form-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .btn-submit {
+        width: 100%;
+        margin-top: 30px;
+        padding: 14px 30px;
+    }
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-section {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.form-section:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.form-section:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+/* Кастомные чекбоксы и радиокнопки */
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: #7ab893;
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+}
+
+/* Стили для выпадающих списков */
+select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%237ab893' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 12px;
+    appearance: none;
+    padding-right: 40px;
+}
+
+/* main_app/static/main_app/css/recipe-update.css */
+.recipe-update__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.recipe-update__header h1 {
+    margin: 0;
+    color: #2c5530;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+}
+
+.btn-back {
+    background: #6c757d;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-back:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #7ab893 0%, #5a9c77 100%);
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(122, 184, 147, 0.3);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(122, 184, 147, 0.4);
+    background: linear-gradient(135deg, #8bc8a4 0%, #6aac85 100%);
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+    padding: 16px 45px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: inline-block;
+}
+
+.btn-cancel:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+    color: white;
+    text-decoration: none;
+}
+
+/* main_app/static/main_app/css/recipe_delete.css */
+.recipe-delete-confirm {
+    background: linear-gradient(135deg, #f8f6f2 0%, #f5f2ec 100%);
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+.delete-confirm-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(44, 85, 48, 0.08);
+    border: 1px solid #e8e6e1;
+}
+
+.delete-title {
+    text-align: center;
+    color: #2c5530;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.delete-warning {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.warning-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.warning-text {
+    color: #856404;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.warning-subtext {
+    color: #856404;
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.recipe-preview {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.recipe-preview h3 {
+    color: #4a7c59;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.preview-content p {
+    margin-bottom: 8px;
+    color: #5a6c55;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+}
+
+.delete-form {
+    margin-top: 30px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
 }
