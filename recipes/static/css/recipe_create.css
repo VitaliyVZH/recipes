@@ -1,0 +1,649 @@
+/* static/css/recipe_create.css */
+
+/* Основные стили для страницы создания рецепта */
+.recipe-create-page {
+    background: linear-gradient(135deg, #f9f7f3 0%, #f5f2ec 100%);
+    min-height: 100vh;
+    padding: 40px 0;
+}
+
+/* Заголовок страницы */
+.create-page-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.create-page-title {
+    color: var(--mint);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: 'Bubble Sans', sans-serif;
+}
+
+.create-page-title i {
+    color: var(--mint);
+    margin-right: 15px;
+}
+
+.create-page-subtitle {
+    color: #6c757d;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-family: 'Savate', sans-serif;
+    font-weight: 300;
+}
+
+/* Секции формы */
+.create-form-section {
+    background: #fff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #e8e6e1;
+}
+
+.create-form-section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(85, 183, 161, 0.15);
+}
+
+.create-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background: linear-gradient(135deg, var(--mint) 0%, #4aa591 100%);
+    color: white;
+}
+
+.create-section-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Bubble Sans', sans-serif;
+}
+
+.create-section-title i {
+    font-size: 1.2em;
+}
+
+.create-section-body {
+    padding: 25px;
+}
+
+/* Бейджи */
+.create-required-badge,
+.create-optional-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    font-family: 'Savate', sans-serif;
+}
+
+.create-required-badge {
+    background: #dc3545;
+    color: white;
+}
+
+.create-optional-badge {
+    background: #6c757d;
+    color: white;
+}
+
+/* Расположение формы */
+.create-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.create-form-col {
+    padding: 0 15px;
+    margin-bottom: 20px;
+}
+
+.create-form-col-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.create-form-col-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+/* Группы формы */
+.create-form-group {
+    margin-bottom: 25px;
+}
+
+.create-form-label {
+    display: block;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-family: 'Savate', sans-serif;
+}
+
+.create-required-mark {
+    color: #dc3545;
+    margin-left: 3px;
+}
+
+/* Поля ввода */
+.create-form-control,
+.create-form-select {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: #f8f9fa;
+    font-family: 'Montserrat', sans-serif;
+    width: 100%;
+}
+
+.create-form-control:focus,
+.create-form-select:focus {
+    border-color: var(--mint);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(85, 183, 161, 0.15);
+    outline: none;
+}
+
+.create-form-control.is-invalid,
+.create-form-select.is-invalid {
+    border-color: #dc3545;
+    background: #fff5f5;
+}
+
+.create-form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+/* Файловые загрузки */
+.create-file-upload-wrapper {
+    position: relative;
+    margin-top: 5px;
+}
+
+.create-file-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.create-file-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    border: 3px dashed var(--mint);
+    border-radius: 10px;
+    background: #f8f9fa;
+    transition: all 0.3s;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.create-file-label:hover {
+    border-color: #4aa591;
+    background: #f0f9f6;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(85, 183, 161, 0.2);
+}
+
+.create-file-label i {
+    font-size: 3rem;
+    color: var(--mint);
+    margin-bottom: 15px;
+    transition: color 0.3s;
+}
+
+.create-file-label:hover i {
+    color: #4aa591;
+}
+
+.create-file-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 5px;
+    font-family: 'Savate', sans-serif;
+}
+
+.create-file-hint {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-family: 'Savate', sans-serif;
+    font-weight: 300;
+}
+
+.create-file-info {
+    margin-top: 10px;
+    padding: 10px;
+    background: #e9ecef;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #495057;
+    display: none;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.create-file-info.active {
+    display: block;
+}
+
+/* Превью изображений */
+.create-image-preview {
+    margin-top: 15px;
+    display: none;
+}
+
+.create-image-preview.active {
+    display: block;
+}
+
+.create-image-preview img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    object-fit: contain;
+}
+
+/* Текстовое поле */
+.create-textarea-autosize {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+    font-family: 'Montserrat', sans-serif;
+    width: 100%;
+}
+
+.create-textarea-counter {
+    text-align: right;
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-top: 5px;
+    font-family: 'Savate', sans-serif;
+}
+
+/* Подсказки */
+.create-form-hint {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-top: 5px;
+    line-height: 1.5;
+    font-family: 'Savate', sans-serif;
+    font-weight: 300;
+}
+
+/* Ошибки */
+.create-invalid-feedback {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: #dc3545;
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.create-invalid-feedback i {
+    flex-shrink: 0;
+}
+
+/* Кнопки действий */
+.create-form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    border-top: 1px solid #dee2e6;
+    margin-top: 20px;
+}
+
+.create-actions-left,
+.create-actions-right {
+    display: flex;
+    gap: 15px;
+}
+
+.create-btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: 'Savate', sans-serif;
+}
+
+.create-btn i {
+    font-size: 1.1em;
+    transition: transform 0.3s ease;
+}
+
+.create-btn:hover i {
+    transform: scale(1.1);
+}
+
+.create-btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.create-btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+.create-btn-outline-secondary {
+    background: transparent;
+    color: #6c757d;
+    border: 2px solid #6c757d;
+}
+
+.create-btn-outline-secondary:hover {
+    background: #6c757d;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.create-btn-outline-secondary:hover i {
+    color: white;
+}
+
+.create-btn-primary {
+    background: linear-gradient(135deg, var(--mint) 0%, #4aa591 100%);
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+}
+
+.create-btn-primary:hover {
+    background: linear-gradient(135deg, #4aa591 0%, #3d8a7a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(85, 183, 161, 0.4);
+}
+
+.create-btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Стили для селекта */
+.create-select-wrapper {
+    position: relative;
+}
+
+.create-form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2355b7a1' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 12px;
+    padding-right: 40px;
+}
+
+/* Стили для текста внутри формы */
+.create-form-control::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* Анимации */
+@keyframes createFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.create-form-section {
+    animation: createFadeInUp 0.5s ease-out;
+}
+
+.create-form-section:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.create-form-section:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .recipe-create-page {
+        padding: 20px 0;
+    }
+
+    .create-page-title {
+        font-size: 2rem;
+    }
+
+    .create-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .create-form-col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .create-form-actions {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .create-actions-left,
+    .create-actions-right {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .create-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .create-page-title {
+        font-size: 1.75rem;
+    }
+
+    .create-section-body {
+        padding: 20px;
+    }
+
+    .create-file-label {
+        padding: 30px 15px;
+    }
+
+    .create-file-label i {
+        font-size: 2.5rem;
+    }
+
+    .create-file-text {
+        font-size: 1rem;
+    }
+
+    .create-btn-primary {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+}
+
+/* Стили для счетчика символов */
+#descriptionCounter {
+    font-weight: 600;
+    color: var(--mint);
+}
+
+/* Кастомные стили для превью изображений */
+.create-image-preview img {
+    transition: transform 0.3s ease;
+}
+
+.create-image-preview img:hover {
+    transform: scale(1.02);
+}
+
+/* Стили для активных/неактивных состояний */
+.create-file-input:valid + .create-file-label {
+    border-style: solid;
+    background: #f0f9f6;
+}
+
+/* Эффект при фокусе на текстовое поле */
+.create-form-control:focus,
+.create-textarea-autosize:focus {
+    border-width: 2px;
+}
+
+/* Иконки внутри кнопок */
+.create-btn i {
+    transition: transform 0.3s ease;
+}
+
+.create-btn:hover i {
+    transform: scale(1.1);
+}
+
+/* Дополнительные медиа-запросы для очень маленьких экранов */
+@media (max-width: 400px) {
+    .create-page-title {
+        font-size: 1.5rem;
+    }
+
+    .create-page-subtitle {
+        font-size: 1rem;
+    }
+
+    .create-section-title {
+        font-size: 1.2rem;
+    }
+
+    .create-form-control,
+    .create-form-select {
+        padding: 10px 12px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Стили для сообщений об успехе (добавить в recipe-details.css или здесь) */
+.create-messages-container {
+    margin-bottom: 30px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.create-alert {
+    border: none;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    background: #f8f9fa;
+    border-left: 4px solid var(--mint);
+    margin-bottom: 20px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.create-alert.success {
+    background: #d4edda;
+    border-left-color: #28a745;
+    color: #155724;
+}
+
+.create-alert-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 1;
+}
+
+.create-alert i {
+    font-size: 1.2em;
+}
+
+.create-alert.success i {
+    color: #28a745;
+}
+
+.create-alert-close {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.2em;
+    margin-left: 15px;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.create-alert-close:hover {
+    opacity: 1;
+    background: rgba(0,0,0,0.1);
+}
+
+/* Анимация исчезновения */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}

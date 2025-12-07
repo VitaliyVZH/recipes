@@ -1,0 +1,249 @@
+<!-- templates/main_app/recipe-create.html -->
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Кошечкины рецепты{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/recipe_create.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="recipe-create-page">
+    <div class="container">
+
+        <!-- Заголовок -->
+        <div class="create-page-header">
+            <h1 class="create-page-title">
+                <i class="fas fa-utensils"></i> {{ title }}
+            </h1>
+            <p class="create-page-subtitle">
+                Заполните форму ниже, чтобы добавить новый рецепт в коллекцию
+            </p>
+        </div>
+
+
+        <!-- Форма создания рецепта -->
+        <form method="post" enctype="multipart/form-data" class="recipe-form" id="recipeForm">
+            {% csrf_token %}
+
+            <!-- Основная информация -->
+            <section class="create-form-section">
+                <div class="create-section-header">
+                    <h2 class="create-section-title">
+                        <i class="fas fa-info-circle"></i> Основная информация
+                    </h2>
+                    <span class="create-required-badge">Обязательно</span>
+                </div>
+
+                <div class="create-section-body">
+                    <div class="create-form-group">
+                        <label for="id_title" class="create-form-label">
+                            Название рецепта <span class="create-required-mark">*</span>
+                        </label>
+                        <input type="text"
+                               id="id_title"
+                               name="title"
+                               class="create-form-control {% if form.title.errors %}is-invalid{% endif %}"
+                               value="{{ form.title.value|default:'' }}"
+                               placeholder="Введите название рецепта"
+                               required>
+                        {% if form.title.errors %}
+                        <div class="create-invalid-feedback">
+                            {% for error in form.title.errors %}
+                            <i class="fas fa-exclamation-circle"></i> {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="create-form-hint">
+                            Придумайте уникальное и понятное название для вашего рецепта
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Видео -->
+            <section class="create-form-section">
+                <div class="create-section-header">
+                    <h2 class="create-section-title">
+                        <i class="fas fa-video"></i> Видео рецепта
+                    </h2>
+                    <span class="create-optional-badge">По желанию</span>
+                </div>
+
+                <div class="create-section-body">
+                    <div class="create-form-row">
+                        <div class="create-form-col create-form-col-6">
+                            <div class="create-form-group">
+                                <label for="id_format_video" class="create-form-label">
+                                    Формат видео
+                                </label>
+                                <div class="create-select-wrapper">
+                                    <select id="id_format_video"
+                                            name="format_video"
+                                            class="create-form-select {% if video_form.format_video.errors %}is-invalid{% endif %}">
+                                        <option value="V" selected>Вертикальное</option>
+                                        <option value="G">Горизонтальное</option>
+                                    </select>
+                                </div>
+                                {% if video_form.format_video.errors %}
+                                <div class="create-invalid-feedback">
+                                    {% for error in video_form.format_video.errors %}
+                                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="create-form-col create-form-col-6">
+                            <div class="create-form-group">
+                                <label for="id_video_file" class="create-form-label">
+                                    Видеофайл
+                                </label>
+                                <div class="create-file-upload-wrapper">
+                                    <input type="file"
+                                           id="id_video_file"
+                                           name="video_file"
+                                           class="create-file-input {% if video_form.video_file.errors %}is-invalid{% endif %}"
+                                           accept="video/*"
+                                           data-max-size="100">
+                                    <label for="id_video_file" class="create-file-label">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span class="create-file-text">Выберите видеофайл</span>
+                                        <span class="create-file-hint">или перетащите сюда</span>
+                                    </label>
+                                    <div class="create-file-info" id="videoFileInfo"></div>
+                                </div>
+                                {% if video_form.video_file.errors %}
+                                <div class="create-invalid-feedback">
+                                    {% for error in video_form.video_file.errors %}
+                                    <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                                <div class="create-form-hint">
+                                    Максимальный размер: 100MB. Форматы: MP4, AVI, MOV, WMV, FLV, MKV
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="create-form-group">
+                        <label for="id_preview" class="create-form-label">
+                            Превью для видео
+                        </label>
+                        <div class="create-file-upload-wrapper">
+                            <input type="file"
+                                   id="id_preview"
+                                   name="preview"
+                                   class="create-file-input {% if video_form.preview.errors %}is-invalid{% endif %}"
+                                   accept="image/*">
+                            <label for="id_preview" class="create-file-label">
+                                <i class="fas fa-image"></i>
+                                <span class="create-file-text">Выберите изображение</span>
+                                <span class="create-file-hint">или перетащите сюда</span>
+                            </label>
+                            <div class="create-image-preview" id="previewPreview"></div>
+                        </div>
+                        {% if video_form.preview.errors %}
+                        <div class="create-invalid-feedback">
+                            {% for error in video_form.preview.errors %}
+                            <i class="fas fa-exclamation-circle"></i> {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="create-form-hint">
+                            Рекомендуемый размер: 1280×720 пикселей
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Заметка -->
+            <section class="create-form-section">
+                <div class="create-section-header">
+                    <h2 class="create-section-title">
+                        <i class="fas fa-sticky-note"></i> Заметка к рецепту
+                    </h2>
+                    <span class="create-optional-badge">По желанию</span>
+                </div>
+
+                <div class="create-section-body">
+                    <div class="create-form-group">
+                        <label for="id_description" class="create-form-label">
+                            Описание заметки
+                        </label>
+                        <textarea id="id_description"
+                                  name="description"
+                                  class="create-form-control create-textarea-autosize {% if note_form.description.errors %}is-invalid{% endif %}"
+                                  placeholder="Опишите ваш рецепт, ингредиенты, шаги приготовления..."
+                                  rows="4">{{ note_form.description.value|default:'' }}</textarea>
+                        {% if note_form.description.errors %}
+                        <div class="create-invalid-feedback">
+                            {% for error in note_form.description.errors %}
+                            <i class="fas fa-exclamation-circle"></i> {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="create-textarea-counter">
+                            <span id="descriptionCounter">0</span>/5000 символов
+                        </div>
+                    </div>
+
+                    <div class="create-form-group">
+                        <label for="id_src" class="create-form-label">
+                            Изображение для заметки
+                        </label>
+                        <div class="create-file-upload-wrapper">
+                            <input type="file"
+                                   id="id_src"
+                                   name="src"
+                                   class="create-file-input {% if image_form.src.errors %}is-invalid{% endif %}"
+                                   accept="image/*">
+                            <label for="id_src" class="create-file-label">
+                                <i class="fas fa-camera"></i>
+                                <span class="create-file-text">Выберите изображение</span>
+                                <span class="create-file-hint">или перетащите сюда</span>
+                            </label>
+                            <div class="create-image-preview" id="imagePreview"></div>
+                        </div>
+                        {% if image_form.src.errors %}
+                        <div class="create-invalid-feedback">
+                            {% for error in image_form.src.errors %}
+                            <i class="fas fa-exclamation-circle"></i> {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="create-form-hint">
+                            Максимальный размер: 10MB. Форматы: JPG, PNG, GIF, WEBP
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Кнопки действий -->
+            <div class="create-form-actions">
+                <div class="create-actions-left">
+                    <a href="{% url 'main_app:recipes' %}" class="create-btn create-btn-secondary">
+                        <i class="fas fa-times"></i> Отмена
+                    </a>
+                    <button type="reset" class="create-btn create-btn-outline-secondary">
+                        <i class="fas fa-undo"></i> Очистить форму
+                    </button>
+                </div>
+
+                <div class="create-actions-right">
+                    <button type="submit" class="create-btn create-btn-primary create-btn-submit">
+                        <i class="fas fa-save"></i> Создать рецепт
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{#<script src="{% static 'main_app/js/recipe_create.js' %}"></script>#}
+{% endblock %}

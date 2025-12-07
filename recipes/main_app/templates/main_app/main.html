@@ -4,7 +4,7 @@
     <title>{% block title %}Рецепты кошечки{% endblock %}</title>
 
     <!-- CSS стили -->
-    {% block css %}
+    {% block extra_css %}
         <link rel="stylesheet" href="{% static 'libraries/swiper/swiper-bundle.min.css' %}">
     {% endblock %}
 
@@ -13,7 +13,7 @@
         <div class="container">
             <div class="base__container">
                 <h1 class="base__title">КОШЕЧКИНЫ РЕЦЕПТЫ</h1>
-                <a class="new__recipes" href="#">НОВЫЙ РЕЦЕПТ</a>
+                <a class="new__recipes" href="{% url 'main_app:recipe_create' %}">НОВЫЙ РЕЦЕПТ</a>
             </div>
 
         </div>
@@ -23,16 +23,22 @@
             <div class="swiper-wrapper">
                 <!-- Slides -->
                 {% for recipe in recipes %}
-                    <div class="swiper-slide">
-                        <div class="base__items">
-                            <a class="blog__link-img" href="{% url 'main_app:recipe_detail' slug=recipe.slug %}">
-                                <img class="blog__img" src="{{ recipe.video.preview.url }}" alt="{{ recipe.title }}" loading="lazy">
-                            </a>
-                            <div class="recipe__name">{{ recipe.title|upper }}</div>
+                    {% if recipe.slug %}
+                    	<div class="swiper-slide">
+                            <div class="base__items">
+                                <a class="blog__link-img" href="{% url 'main_app:recipe_detail' slug=recipe.slug %}">
+                                    <img class="blog__img" src="{{ recipe.video.preview.url }}" alt="{{ recipe.title }}" loading="lazy">
+                                </a>
+                                <div class="recipe__name">{{ recipe.title|upper }}</div>
                             <div class="recipe__create">{{ recipe.created_at|date:"M j Y" }}</div>
-
                         </div>
                     </div>
+                    {% else %}
+                        <div class="swiper-slide">
+                            <b>нет слага</b>
+                            {{ recipe.title }}
+                        </div>
+                    {% endif %}
                 {% endfor %}
             </div>
 {#            <div class="swiper-button-prev"></div>#}
@@ -46,4 +52,5 @@
 <!-- Подключение JavaScript -->
 {% block js %}
 	<script src="{% static 'libraries/swiper/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'libraries/swiper/swiper.js' %}"></script>
 {% endblock %}

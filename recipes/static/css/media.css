@@ -45,17 +45,76 @@
     text-align: center;
   }
 
-    .recipe-update__header h1 {
+  .recipe-update__header h1 {
     font-size: 2rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-submit,
+  .btn-cancel {
+    width: 100%;
+    padding: 14px 30px;
+  }
+
+   .recipe-create-container {
+        padding: 15px;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .form-col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
     }
 
     .form-actions {
-    flex-direction: column;
+        flex-direction: column;
+        gap: 20px;
     }
 
-    .btn-submit,
-    .btn-cancel {
-    width: 100%;
-    padding: 14px 30px;
+    .actions-left,
+    .actions-right {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .create-form-actions {
+        padding: 20px 0;
+    }
+
+    .create-btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .create-page-title {
+        font-size: 1.5rem;
+    }
+
+    .create-page-subtitle {
+        font-size: 1rem;
+    }
+
+    .create-section-title {
+        font-size: 1.2rem;
+    }
+
+    .create-form-control,
+    .create-form-select {
+        padding: 10px 12px;
+        font-size: 0.95rem;
     }
 }
