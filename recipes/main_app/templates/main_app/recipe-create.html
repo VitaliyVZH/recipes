@@ -47,6 +47,7 @@
                                class="create-form-control {% if form.title.errors %}is-invalid{% endif %}"
                                value="{{ form.title.value|default:'' }}"
                                placeholder="Введите название рецепта"
+                               autocomplete="off"
                                required>
                         {% if form.title.errors %}
                         <div class="create-invalid-feedback">

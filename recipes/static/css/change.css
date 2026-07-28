@@ -1,0 +1,166 @@
+/* ===== Страница редактирования ===== */
+.change-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* Заголовок страницы */
+.change-header {
+    margin-bottom: 50px;
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(105, 216, 201, 0.1) 0%, rgba(105, 216, 201, 0.05) 100%);
+    border-radius: 20px;
+    border: 1px solid rgba(105, 216, 201, 0.2);
+}
+
+.change-page-title {
+    color: var(--mint);
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-family: 'Bubble Sans', sans-serif;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.change-page-title i {
+    color: var(--mint);
+    margin-right: 15px;
+    font-size: 2.6rem;
+    vertical-align: middle;
+}
+
+/* Контейнеры для ссылок */
+.links-section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    color: var(--dark);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-left: 15px;
+    border-left: 4px solid var(--mint);
+    font-family: 'Bubble Sans', sans-serif;
+}
+
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Карточки-ссылки */
+.link-card {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    text-decoration: none;
+    color: var(--dark);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.link-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--mint-light) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.link-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(105, 216, 201, 0.2);
+    border-color: var(--mint);
+}
+
+.link-card:hover::before {
+    opacity: 0.1;
+}
+
+.link-card i {
+    font-size: 2rem;
+    color: var(--mint);
+    margin-right: 20px;
+    min-width: 40px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.link-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+}
+
+.link-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark);
+    font-family: 'Bubble Sans', sans-serif;
+}
+
+.link-description {
+    font-size: 0.95rem;
+    color: var(--gray);
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .change-container {
+        padding: 20px 15px;
+    }
+
+    .change-page-title {
+        font-size: 2.2rem;
+    }
+
+    .change-page-title i {
+        font-size: 2rem;
+    }
+
+    .links-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .link-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .change-header {
+        padding: 15px;
+        margin-bottom: 30px;
+    }
+
+    .change-page-title {
+        font-size: 1.8rem;
+    }
+
+    .link-card {
+        padding: 18px;
+    }
+
+    .link-title {
+        font-size: 1.2rem;
+    }
+}

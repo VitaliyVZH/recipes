@@ -1,0 +1,85 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Панель управления{% endblock %}
+
+{% block content %}
+    <div class="change-container">
+
+        <!-- Заголовок -->
+        <div class="change-header">
+            <h1 class="change-page-title">
+                 <i class="fas fa-utensils"></i> Панель управления
+            </h1>
+            <p class="change-subtitle">Управление контентом сайта</p>
+        </div>
+
+        <!-- Секция пользователей -->
+        <div class="links-section">
+            <h2 class="section-title">Пользователи</h2>
+            <div class="links-grid">
+                <a class="link-card" href="{% url 'user_management:users_list' %}">
+                    <i class="fas fa-users"></i>
+                    <div class="link-content">
+                        <h3 class="link-title">Список пользователей</h3>
+                        <p class="link-description">Просмотр и управление зарегистрированными пользователями</p>
+                    </div>
+                </a>
+                <a class="link-card" href="">
+                    <i class="fas fa-user-plus"></i>
+                    <div class="link-content">
+                        <h3 class="link-title">Добавить пользователя</h3>
+                        <p class="link-description">Создание новой учетной записи пользователя</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Секция категорий -->
+        <div class="links-section">
+            <h2 class="section-title">Категории рецептов</h2>
+            <div class="links-grid">
+                <a class="link-card" href="#">
+                    <i class="fas fa-folder"></i>
+                    <div class="link-content">
+                        <h3 class="link-title">Список категорий</h3>
+                        <p class="link-description">Просмотр и редактирование существующих категорий</p>
+                    </div>
+                </a>
+                <a class="link-card" href="">
+                    <i class="fas fa-folder-plus"></i>
+                    <div class="link-content">
+                        <h3 class="link-title">Добавить категорию</h3>
+                        <p class="link-description">Создание новой категории для рецептов</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Секция рецептов -->
+        <div class="links-section">
+            <h2 class="section-title">Рецепты</h2>
+            <div class="links-grid">
+                <a class="link-card" href="#">
+                    <i class="fas fa-book"></i>
+                    <div class="link-content">
+                        <h3 class="link-title">Список рецептов</h3>
+                        <p class="link-description">Управление всеми рецептами на сайте</p>
+                    </div>
+                </a>
+                <a class="link-card" href="">
+                    <i class="fas fa-book-medical"></i>
+                    <div class="link-content">
+                        <h3 class="link-title">Добавить рецепт</h3>
+                        <p class="link-description">Создание нового рецепта</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/change.css' %}">
+{% endblock %}

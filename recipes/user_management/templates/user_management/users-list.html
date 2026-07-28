@@ -1,0 +1,184 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="change-container">
+    <!-- Заголовок и фильтры -->
+    <div class="change-header">
+        <h1 class="change-page-title">
+            <i class="fas fa-users"></i> {{ title }}
+        </h1>
+        <p class="change-subtitle">Управление пользователями системы</p>
+
+        <!-- Форма фильтрации -->
+        <form method="get" class="user-filter-form">
+            <div class="filter-row">
+                {{ filter_form.status }}
+                {{ filter_form.search }}
+                <button type="submit" class="filter-btn">
+                    <i class="fas fa-filter"></i> Применить
+                </button>
+                <a href="{% url 'users_list' %}" class="clear-btn">
+                    <i class="fas fa-times"></i> Сбросить
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Статистика -->
+    <div class="stats-cards">
+        <div class="stat-card all">
+            <div class="stat-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-number">{{ total_count }}</span>
+                <span class="stat-label">Всего</span>
+            </div>
+        </div>
+        <div class="stat-card active">
+            <div class="stat-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-number">{{ active_count }}</span>
+                <span class="stat-label">Активных</span>
+            </div>
+        </div>
+        <div class="stat-card inactive">
+            <div class="stat-icon">
+                <i class="fas fa-user-slash"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-number">{{ inactive_count }}</span>
+                <span class="stat-label">Неактивных</span>
+            </div>
+        </div>
+        <div class="stat-card deleted">
+            <div class="stat-icon">
+                <i class="fas fa-trash"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-number">{{ deleted_count }}</span>
+                <span class="stat-label">Удаленных</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Форма управления -->
+    <form method="post" class="users-form" id="users-management-form">
+        {% csrf_token %}
+        <!-- Скрытое поле для действия -->
+        <input type="hidden" name="action" id="id_action" value="">
+
+        <!-- Выбор всех -->
+        <div class="select-all-container">
+            <label class="select-all-label">
+                <input type="checkbox" id="select-all" class="select-all-checkbox">
+                Выбрать всех ({{ users.count }})
+            </label>
+        </div>
+
+        <!-- Список пользователей -->
+        <div class="users-list">
+            {% for user in users %}
+            <div class="user-item {% if user.is_soft_deleted %}deleted{% elif not user.is_active %}inactive{% else %}active{% endif %}">
+                <input type="checkbox"
+                       name="selected_users"
+                       value="{{ user.id }}"
+                       id="user_{{ user.id }}"
+                       class="user-checkbox"
+                       {% if user.is_soft_deleted %}disabled{% endif %}>
+
+                <label for="user_{{ user.id }}" class="user-info">
+                    <div class="user-main">
+                        <a href="{% url 'user_detail' user.pk %}" class="user-name">
+                            {{ user.username }}
+                            {% if user.is_superuser %}
+                            <span class="badge superuser">SU</span>
+                            {% elif user.is_staff %}
+                            <span class="badge staff">STAFF</span>
+                            {% endif %}
+                        </a>
+                        <span class="user-email">{{ user.email|default:"Без email" }}</span>
+                    </div>
+
+                    <div class="user-meta">
+                        <span class="user-status">
+                            {% if user.is_soft_deleted %}
+                                <i class="fas fa-trash"></i> Удален
+                                {% if user.soft_deleted_at %}
+                                <small>({{ user.soft_deleted_at|date:"d.m.Y H:i" }})</small>
+                                {% endif %}
+                            {% elif user.is_active %}
+                                <i class="fas fa-check-circle"></i> Активен
+                            {% else %}
+                                <i class="fas fa-times-circle"></i> Неактивен
+                            {% endif %}
+                        </span>
+                        <span class="user-date">
+                            <i class="far fa-calendar"></i>
+                            {{ user.date_joined|date:"d.m.Y" }}
+                        </span>
+                    </div>
+                </label>
+            </div>
+            {% empty %}
+            <div class="empty-list">
+                <p><i class="fas fa-user-slash"></i> Нет пользователей для отображения</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Кнопки действий -->
+        <div class="users-actions">
+            {% if status == 'deleted' or status == 'all' %}
+            <button type="button" onclick="setAction('restore')" class="action-button restore-btn">
+                <i class="fas fa-trash-restore"></i> Восстановить
+            </button>
+            {% endif %}
+
+            {% if status != 'deleted' %}
+            <button type="button" onclick="setAction('activate')" class="action-button activate-btn">
+                <i class="fas fa-check-circle"></i> Активировать
+            </button>
+
+            <button type="button" onclick="setAction('soft_delete')" class="action-button soft-delete-btn">
+                <i class="fas fa-trash-alt"></i> Мягкое удаление
+            </button>
+            {% endif %}
+
+            {% if request.user.is_superuser %}
+            <button type="button" onclick="setAction('delete')" class="action-button delete-btn">
+                <i class="fas fa-skull-crossbones"></i> Полное удаление
+            </button>
+            {% endif %}
+
+            <!-- Скрытая кнопка отправки -->
+            <button type="submit" id="submit-btn" style="display: none;"></button>
+        </div>
+    </form>
+
+    <!-- Дополнительные ссылки -->
+    <div class="additional-links">
+        <a href="{% url 'user_stats' %}" class="stats-link">
+            <i class="fas fa-chart-line"></i> Статистика
+        </a>
+        {% if request.user.is_superuser %}
+        <a href="{% url 'admin:main_app_user_add' %}" class="add-link">
+            <i class="fas fa-user-plus"></i> Добавить пользователя
+        </a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/users-list.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/users_list.js' %}"></script>
+{% endblock %}
