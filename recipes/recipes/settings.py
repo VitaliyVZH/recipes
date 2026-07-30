@@ -1,15 +1,23 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+load_dotenv(os.path.join(BASE_DIR, '.env'))
 
-# Quick-start development settings - unsuitable for production
+SECRET_KEY = os.getenv('SECRET_KEY')
+DATABASES_NAME = os.getenv('DATABASES_NAME')
+DATABASES_USER = os.getenv('DATABASES_USER')
+DATABASES_PASSWORD = os.getenv('DATABASES_PASSWORD')
+
+
+# Quick-tart development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-o5=ca#(i*$d_h^$dqlvi(vm(b#u(^$#w$fxhk_ot$epy#=&c%_'
+# SECRET_KEY = 'django-insecure-o5=ca#(i*$d_h^$dqlvi(vm(b#u(^$#w$fxhk_ot$epy#=&c%_'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -76,9 +84,9 @@ WSGI_APPLICATION = 'recipes.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',  # Add 'postgresql_psycopg2', 'mysql', 'sqlite3' or 'oracle'.
-        'NAME': 'recipes_db',
-        'USER': 'jiluser',
-        'PASSWORD': 'jilpwd',
+        'NAME': DATABASES_NAME,
+        'USER': DATABASES_USER,
+        'PASSWORD': DATABASES_PASSWORD,
         'HOST': 'localhost',
         'PORT': '3306',
         'OPTIONS': {
