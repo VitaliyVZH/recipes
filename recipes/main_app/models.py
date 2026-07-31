@@ -94,6 +94,15 @@ class Note(models.Model):
         verbose_name_plural = 'Заметки'
 
 
+class Category(models.Model):
+    """Категории."""
+    name = models.CharField("Название", max_length=100)
+    slug = models.SlugField("URL", unique=True)
+
+    def __str__(self):
+        return self.name
+
+
 class Recipe(TimeStampedModel):
     """Модель рецептов"""
 
@@ -126,6 +135,14 @@ class Recipe(TimeStampedModel):
         null=True,
         blank=True,
         help_text='Добавьте заметку к рецепту'
+    )
+
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="recipes"
     )
 
     class Meta:
