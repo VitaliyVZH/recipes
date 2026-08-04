@@ -1,0 +1,48 @@
+<!-- templates/main_app/recipe-create.html -->
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Список категорий{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+    <link rel="stylesheet" href="{% static 'css/category.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="">
+        <div class="container">
+            <div class="category">
+
+                <h1 class="category__title">Список категорий</h1>
+                <div class="menu">
+                    <a class="menu__link" href="{% url 'main_app:recipes' %}">
+                        <span>НА ГЛАВНУЮ</span>
+                    </a>
+                    {% if user.is_authenticated %}
+                    	<a class="menu__link" href="{% url 'main_app:category_create' %}">
+                            <span>ДОБАВИТЬ КАТЕГОРИЮ</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <ul class="category-list__items">
+            {% if categories %}
+                {% for category in categories %}
+                    <li class="category-list__item">
+                        {% if category.slug %}
+                            <a class="category-list__link" href="{% url 'main_app:category_detail' slug=category.slug %}">{{ category }}    </a>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+                {% else %}
+                    <div>Категорий пока нет</div>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+{#<script src="{% static 'main_app/js/recipe_create.js' %}"></script>#}
+{% endblock %}

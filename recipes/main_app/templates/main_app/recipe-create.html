@@ -6,6 +6,8 @@
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/recipe_create.css' %}">
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+
 {% endblock %}
 
 {% block content %}
@@ -59,7 +61,27 @@
                         <div class="create-form-hint">
                             Придумайте уникальное и понятное название для вашего рецепта
                         </div>
+
                     </div>
+                <div class="create-form-group">
+    <label for="{{ form.category.id_for_label }}" class="create-form-label">
+        Категория рецепта
+    </label>
+    <div class="create-select-wrapper">
+        {{ form.category }}
+    </div>
+    {% if form.category.errors %}
+    <div class="create-invalid-feedback">
+        {% for error in form.category.errors %}
+        <i class="fas fa-exclamation-circle"></i> {{ error }}
+        {% endfor %}
+    </div>
+    {% endif %}
+    <div class="create-form-hint">
+        Выберите подходящую категорию для вашего рецепта
+    </div>
+</div>
+
                 </div>
             </section>
 

@@ -95,3 +95,17 @@
   font-weight: 500;
   font-display: swap;
 }
+
+
+@font-face {
+  font-family: 'Helvetica';
+  src:
+    local('Helvetica Neue Medium'),
+    local('HelveticaNeue-Medium'),
+    url("../fonts/helvetica.woff2") format("woff2"),
+    url("../fonts/helvetica.woff") format("woff"),
+    url("../fonts/helvetica.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

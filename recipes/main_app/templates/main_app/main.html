@@ -5,6 +5,7 @@
 
     <!-- CSS стили -->
     {% block extra_css %}
+        <link rel="stylesheet" href="{% static 'css/menu.css' %}">
         <link rel="stylesheet" href="{% static 'libraries/swiper/swiper-bundle.min.css' %}">
     {% endblock %}
 
@@ -14,7 +15,14 @@
             <div class="base__container">
                 <h1 class="base__title">КОШЕЧКИНЫ РЕЦЕПТЫ</h1>
                 {% if user.is_authenticated %}
-                    <a class="new__recipes" href="{% url 'main_app:recipe_create' %}">НОВЫЙ РЕЦЕПТ</a>
+                    <div class="menu">
+                        <a class="menu__link" href="{% url 'main_app:recipe_create' %}">
+                            <span>НОВЫЙ РЕЦЕПТ</span>
+                        </a>
+                        <a class="menu__link" href="{% url 'main_app:category_list' %}">
+                            <span>РАБОТА С КАТЕГОГРИЯМИ</span>
+                        </a>
+                    </div>
                 {% endif %}
             </div>
 
@@ -29,7 +37,12 @@
                     	<div class="swiper-slide">
                             <div class="base__items">
                                 <a class="blog__link-img" href="{% url 'main_app:recipe_detail' slug=recipe.slug %}">
-                                    <img class="blog__img" src="{{ recipe.video.preview.url }}" alt="{{ recipe.title }}" loading="lazy">
+                                    {% if recipe.video.preview %}
+                                        <img class="blog__img" src="{{ recipe.video.preview.url }}" alt="{{ recipe.title }}" loading="lazy">
+                                    {% else %}
+                                        <img class="blog__img" src="{% static 'img/pusto.jpeg' %}" alt="Фото рецепта" loading="lazy">
+                                    {% endif %}
+
                                 </a>
                                 <div class="recipe__name">{{ recipe.title|upper }}</div>
                             <div class="recipe__create">{{ recipe.created_at|date:"M j Y" }}</div>

@@ -1,0 +1,49 @@
+<!-- templates/main_app/recipe-create.html -->
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Детали категории{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+    <link rel="stylesheet" href="{% static 'css/category.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="">
+        <div class="container">
+            <div class="category">
+
+                <h1 class="category__title">Детали категории: {{ category.name }}</h1>
+                <div class="menu">
+                    <a class="menu__link" href="{% url 'main_app:recipes' %}">
+                        <span>НА ГЛАВНУЮ</span>
+                    </a>
+                    <a class="menu__link" href="{% url 'main_app:category_list' %}">
+                        <span>К СПИСКУ КАТЕГОРИЙ</span>
+                    </a>
+                    {% if user.is_authenticated %}
+                    	<a class="menu__link" href="{% url 'main_app:category_create' %}">
+                            <span>ДОБАВИТЬ КАТЕГОРИЮ</span>
+                        </a>
+                        <a class="menu__link" href="{% url 'main_app:category_update' slug=category.slug %}">
+                            <span>РЕДАКТИРОВАТЬ КАТЕГОРИЮ</span>
+                        </a>
+                        <a class="menu__link" href="{% url 'main_app:category_delete' slug=category.slug %}">
+                            <span>УДАЛИТЬ КАТЕГОРИЮ</span>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="category-debug-card">
+                <span class="category-debug-label">Название категории:</span> {{ category.name }}
+                <span class="category-debug-label">Слаг категории:</span> {{ category.slug|default:'[ПУСТО]' }}
+            </div>
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+{#<script src="{% static 'main_app/js/recipe_create.js' %}"></script>#}
+{% endblock %}

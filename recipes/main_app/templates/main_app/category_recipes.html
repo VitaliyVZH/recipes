@@ -1,0 +1,98 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}Рецепты в категории: {{ current_category.name }}{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+    <link rel="stylesheet" href="{% static 'css/category-repies.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="category-page">
+        <!-- Заголовок страницы -->
+        <header class="category-header">
+            <h1 class="category-title">
+                Рецепты: {{ current_category.name }}
+            </h1>
+            <p class="category-subtitle">
+                Подборка лучших блюд из этой категории. Всего: {{ recipes.count }}
+            </p>
+        </header>
+
+        <!-- Сетка рецептов -->
+        <div class="recipes-grid">
+            {% if recipes %}
+                {% for recipe in recipes %}
+                    <article class="recipe-card">
+                        <!-- Блок с фото (или заглушкой) -->
+                        <div class="recipe-card__image-wrapper">
+                            {% if recipe.video and recipe.video.preview %}
+                                <img
+                                    src="{{ recipe.video.preview.url }}"
+                                    alt="{{ recipe.title }}"
+                                    class="recipe-card__image"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <!-- CSS-заглушка (не нужен отдельный файл картинки) -->
+                                <div class="recipe-placeholder">
+                                    <span>Нет фото</span>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Контент карточки -->
+                        <div class="recipe-card__content">
+                            <h3 class="recipe-card__title">
+                                <a href="{% url 'main_app:recipe_detail' slug=recipe.slug %}" class="recipe-link">
+                                    {{ recipe.title }}
+                                </a>
+                            </h3>
+
+                            {% if recipe.category %}
+                                <span class="recipe-badge">
+                                    {{ recipe.category.name }}
+                                </span>
+                            {% endif %}
+
+                            <!-- Пример дополнительных данных (время приготовления, рейтинг) -->
+                            <div class="recipe-meta">
+                                <small>Обновлено: {{ recipe.updated_at|date:"d.m.Y" }}</small>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <div class="no-recipes-message">
+                    <h2>В этой категории пока нет рецептов</h2>
+                    <p>Вернитесь позже или попробуйте другую категорию.</p>
+                    <a href="{% url 'main_app:category_list' %}" class="btn-primary">К списку категорий</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Пагинация (если включена в View) -->
+        {% if is_paginated %}
+            <nav class="pagination" aria-label="Страницы рецептов">
+                <ul class="pagination-list">
+                    {% if page_obj.has_previous %}
+                        <li>
+                            <a href="?page={{ page_obj.previous_page_number }}" class="pagination-link">← Предыдущая</a>
+                        </li>
+                    {% endif %}
+
+                    <li class="pagination-info">
+                        Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+                    </li>
+
+                    {% if page_obj.has_next %}
+                        <li>
+                            <a href="?page={{ page_obj.next_page_number }}" class="pagination-link">Следующая →</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        {% endif %}
+    </div>
+{% endblock %}

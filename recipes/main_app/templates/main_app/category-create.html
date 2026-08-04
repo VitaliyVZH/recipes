@@ -1,0 +1,37 @@
+<!-- templates/main_app/recipe-create.html -->
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Кошечкины рецепты{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="base__container">
+            <h1 class="base__title">Создание категории</h1>
+            <div class="menu">
+                <a class="menu__link" href="{% url 'main_app:recipes' %}">
+                    <span>НА ГЛАВНУЮ</span>
+                </a>
+                <a class="menu__link" href="{% url 'main_app:category_list' %}">
+                    <span>К СПИСКУ КАТЕГОРИЙ</span>
+                </a>
+            </div>
+        </div>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Создать категорию</button>
+            </form>
+        <div>
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+{#<script src="{% static 'main_app/js/recipe_create.js' %}"></script>#}
+{% endblock %}

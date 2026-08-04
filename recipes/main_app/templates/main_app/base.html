@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
     <link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
 
     <!-- CSS стили для подключения на других страницах-->
@@ -25,6 +26,14 @@
 <header class="header">
     <div class="container">
         <div class="header__nav">
+            <div class="dropdown">
+                <button class="dropdown-btn">КАТЕГОРИИ РЕЦЕПТОВ</button>
+                <div class="dropdown-content">
+                    {% for category in categories %}
+                        <a href="{% url 'main_app:category_recipes' slug=category.slug %}">{{ category.name }}</a>
+                    {% endfor %}
+                </div>
+            </div>
             <a href="{% url 'main_app:recipes' %}" class="header__logo-link">
                 <img class="logo__img" src="{% static 'img/logo.png' %}" alt="Логотип сайта">
             </a>

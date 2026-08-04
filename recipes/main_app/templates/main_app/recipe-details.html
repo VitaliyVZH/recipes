@@ -8,20 +8,23 @@
             <div class="recipe-detail__container">
                 <!-- Заголовок рецепта -->
                 <h1 class="recipe-title">{{ recipe.title }}</h1>
+                <div class="recipe-block">
+                    <div>Категория: {{ recipe.category }}</div>
                 <div class="recipe-detail__block-links">
-                    {% if user.is_authenticated %}
-                    	<a class="recipe-update__link" href="{% url 'main_app:recipe_update' slug=recipe.slug %}">
-                        <span>РЕДАКТИРОВАТЬ РЕЦЕПТ</span>
-                    </a>
-                    <a class="recipe-delete" href="{% url 'main_app:recipe_delete' slug=recipe.slug %}">
-                        <span>УДАЛИТЬ РЕЦЕПТ</span>
-                    </a>
-                    {% endif %}
-
                     <a class="recipe-delete" href="{% url 'main_app:recipes' %}">
                         <span>НА ГЛАВНУЮ</span>
                     </a>
+                    {% if user.is_authenticated %}
+                    	<a class="recipe-update__link" href="{% url 'main_app:recipe_update' slug=recipe.slug %}">
+                            <span>РЕДАКТИРОВАТЬ РЕЦЕПТ</span>
+                        </a>
+                        <a class="recipe-delete" href="{% url 'main_app:recipe_delete' slug=recipe.slug %}">
+                            <span>УДАЛИТЬ РЕЦЕПТ</span>
+                        </a>
+                    {% endif %}
                 </div>
+                </div>
+
         </div>
 
     <div class="recipe-content {% if recipe.video.format_video == 'V' %}vertical-layout{% else %}horizontal-layout{% endif %}">

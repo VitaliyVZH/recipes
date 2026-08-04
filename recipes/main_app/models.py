@@ -1,3 +1,6 @@
+from autoslug import AutoSlugField
+from transliterate import translit
+from django.utils.text import slugify
 from django.db import models
 
 
@@ -54,6 +57,8 @@ class Video(TimeStampedModel):
     video_file = models.FileField(
         'Видеофайл',
         upload_to='videos/%Y/%m/%d/',
+        blank=True,
+        null=True,
         max_length=255,
         help_text='Загрузите видеофайл'
     )
@@ -94,10 +99,33 @@ class Note(models.Model):
         verbose_name_plural = 'Заметки'
 
 
+def make_slug_from_name(name: str) -> str:
+    # Сначала транслитерируем кириллицу в латиницу
+    trans = translit(name, 'ru', reversed=True)
+    # Потом делаем обычный slug (удаляем лишние символы, ставим дефисы)
+    return slugify(trans)
+
+
 class Category(models.Model):
     """Категории."""
-    name = models.CharField("Название", max_length=100)
-    slug = models.SlugField("URL", unique=True)
+    name = models.CharField("Название категории", max_length=100)
+    slug = models.SlugField("Слаг", max_length=255, unique=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        # Генерируем слаг из name, только если он пустой
+        if not self.slug and self.name:
+            base = make_slug_from_name(self.name)
+            slug = base
+            counter = 1
+
+            # Проверяем уникальность и добавляем суффикс, если нужно
+            while Category.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base}-{counter}"
+                counter += 1
+
+            self.slug = slug
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name

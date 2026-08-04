@@ -1,15 +1,20 @@
 # main_app/forms.py
 from django import forms
-from django.forms import inlineformset_factory
-from .models import Recipe, Note, Image, Video
+from .models import Recipe, Note, Image, Video, Category
 
 
 class RecipeForm(forms.ModelForm):
+    category = forms.ModelChoiceField(
+        queryset=Category.objects.filter(slug__isnull=False, slug__gt=''),
+        empty_label="Выберите категорию",
+        required=False,              # поставь True, если категория обязательна
+        label="Категория рецепта"
+    )
+
     class Meta:
         model = Recipe
-        # Указываем поля, которые будем редактировать.
-        # Slug генерируется автоматически, его в форму не включаем.
-        fields = ['title']
+        # Добавляем category в список полей
+        fields = ['title', 'category']
 
 
 # Форма для редактирования заметки (Note)

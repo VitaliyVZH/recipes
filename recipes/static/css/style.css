@@ -162,35 +162,6 @@ p {
   font-weight: 900;
 }
 
-.new__recipes {
-  position: relative;
-  font-family: 'Savate', sans-serif;
-  color: var(--mint);
-  font-weight: 300;
-  font-size: 12px;
-  padding: 6px 0;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.new__recipes::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--mint);
-  transition: width 0.5s ease;
-}
-
-.new__recipes:hover::before {
-  width: 100%;
-  transition: all 0.5s ease;
-}
-
 .swiper {
   width: 100vw; /* На всю ширину viewport */
   height: 100%;
@@ -582,8 +553,9 @@ p {
 
 .recipe-detail__container {
   display: flex;
+  flex-direction: column;
+  margin-left: auto;
   margin-bottom: 20px;
-  align-items: center;
 }
 
 .recipe-title {
@@ -709,6 +681,13 @@ p {
   display: flex;
   margin-left: auto;
   flex-direction: column;
+}
+
+.recipe-block {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Savate', sans-serif;
+    color: var(--mint);
 }
 
 .recipe-detail__block-links a {

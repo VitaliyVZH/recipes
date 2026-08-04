@@ -1,12 +1,14 @@
 from django.contrib import messages
 from django.db import transaction
 from django.http import HttpResponseRedirect
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from django.utils.text import slugify
-from django.views.generic import TemplateView, DetailView, UpdateView, DeleteView, CreateView
+from django.views.generic import TemplateView, DetailView, UpdateView, DeleteView, CreateView, ListView
+from django.http import HttpResponseRedirect
+from django.views.generic.edit import UpdateView
 
 from .forms import NoteForm, ImageForm, VideoForm, RecipeForm
-from .models import Recipe
+from .models import Recipe, Category
 import re
 
 
@@ -29,7 +31,6 @@ class RecipesDetailView(DetailView):
         context['title'] = 'Детали рецепта'
         return context
 
-
 class RecipeUpdateView(UpdateView):
     model = Recipe
     form_class = RecipeForm
@@ -42,57 +43,107 @@ class RecipeUpdateView(UpdateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        recipe = self.object
 
-        # Всегда создаем формы
-        context['note_form'] = NoteForm(instance=self.object.note)
-        context['image_form'] = ImageForm(instance=self.object.note.image if self.object.note else None)
-        context['video_form'] = VideoForm(instance=self.object.video)
+        # Формы: передаём instance, но для отсутствующих объектов — None
+        note_instance = recipe.note if recipe.note else None
+        image_instance = note_instance.image if note_instance and note_instance.image else None
+        video_instance = recipe.video if recipe.video else None
+
+        context['note_form'] = NoteForm(instance=note_instance)
+        context['image_form'] = ImageForm(instance=image_instance)
+        context['video_form'] = VideoForm(instance=video_instance)
+
         context['title'] = 'Редактирование рецепта'
-
         return context
 
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         form = self.get_form()
 
-        # Инициализируем формы
-        note_form = NoteForm(request.POST, instance=self.object.note)
-        image_form = ImageForm(request.POST, request.FILES,
-                               instance=self.object.note.image if self.object.note else None)
-        video_form = VideoForm(request.POST, request.FILES, instance=self.object.video)
+        # 1. Сначала валидируем основную форму рецепта
+        if not form.is_valid():
+            return self.form_invalid(form, None, None, None)
 
-        if form.is_valid() and note_form.is_valid() and image_form.is_valid() and video_form.is_valid():
-            # Сохраняем основную форму
-            self.object = form.save()
+        # 2. Готовим данные для связанных форм только при необходимости
+        note_form = None
+        image_form = None
+        video_form = None
 
-            # Сохраняем заметку
-            if note_form.has_changed():
-                note_instance = note_form.save()
-                if not self.object.note:
-                    self.object.note = note_instance
-                    self.object.save()
+        # Заметка: валидируем всегда, даже если только описание
+        note_instance = self.object.note
+        note_form = NoteForm(request.POST, instance=note_instance)
 
-            # Сохраняем изображение
-            if image_form.has_changed() and image_form.cleaned_data.get('src'):
-                image_instance = image_form.save()
-                if self.object.note and not self.object.note.image:
-                    self.object.note.image = image_instance
-                    self.object.note.save()
+        # Изображение: валидируем только если есть файл или если хотим менять существующее
+        image_instance = None
+        if self.object.note:
+            image_instance = self.object.note.image
 
-            # Сохраняем видео
-            if video_form.has_changed():
-                video_instance = video_form.save()
-                if not self.object.video:
-                    self.object.video = video_instance
-                    self.object.save()
-
-            return HttpResponseRedirect(self.get_success_url())
+        if request.FILES.get('src') or image_instance:
+            image_form = ImageForm(request.POST, request.FILES, instance=image_instance)
         else:
+            # Если файла нет и картинки не было — можно вообще не создавать форму
+            image_form = ImageForm()
+
+        # Видео: валидируем ТОЛЬКО если пользователь загрузил файл
+        video_instance = self.object.video
+        if request.FILES.get('video_file'):
+            video_form = VideoForm(request.POST, request.FILES, instance=video_instance)
+        elif video_instance:
+            # Если файл не загружали, но видео уже есть — не надо его пересобирать формой.
+            # Просто оставляем как есть.
+            video_form = None  # не валидируем
+        else:
+            # Видео не было и не загружают — тоже не валидируем
+            video_form = None
+
+        # 3. Валидируем формы
+        forms_valid = form.is_valid() and note_form.is_valid()
+
+        if image_form:
+            forms_valid = forms_valid and image_form.is_valid()
+        if video_form:
+            forms_valid = forms_valid and video_form.is_valid()
+
+        if not forms_valid:
+            # Передаём обратно те формы, которые реально создали
             return self.form_invalid(form, note_form, video_form, image_form)
 
+        # 4. Сохраняем
+        recipe = form.save()
+
+        # Сохраняем заметку
+        saved_note = note_form.save()
+        if not recipe.note:
+            recipe.note = saved_note
+            recipe.save()
+
+        # Сохраняем изображение (если была форма и есть файл)
+        if image_form and image_form.has_changed():
+            saved_image = image_form.save()
+            if not saved_note.image:
+                saved_note.image = saved_image
+                saved_note.save()
+
+        # Сохраняем видео ТОЛЬКО если была форма (т.е. пользователь загрузил новый файл)
+        if video_form and video_form.has_changed():
+            saved_video = video_form.save()
+            if not recipe.video:
+                recipe.video = saved_video
+                recipe.save()
+
+        return HttpResponseRedirect(self.get_success_url())
+
     def form_invalid(self, form, note_form=None, video_form=None, image_form=None):
-        context = self.get_context_data(form=form, note_form=note_form, video_form=video_form, image_form=image_form)
+        context = self.get_context_data(form=form)
+        if note_form is not None:
+            context['note_form'] = note_form
+        if image_form is not None:
+            context['image_form'] = image_form
+        if video_form is not None:
+            context['video_form'] = video_form
         return self.render_to_response(context)
+
 
 
 class RecipeDeleteView(DeleteView):
@@ -256,3 +307,86 @@ class RecipeCreateView(CreateView):
 
         messages.error(self.request, 'Исправьте ошибки в форме.')
         return self.render_to_response(context)
+
+
+class CategoryListView(ListView):
+    template_name = 'main_app/category-list.html'
+    model = Category
+    context_object_name = 'categories'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Список категорий'
+        return context
+
+
+class CategoryCreateView(CreateView):
+    template_name = 'main_app/category-create.html'
+    model = Category
+    fields = ['name']
+    success_url = reverse_lazy('main_app:category_list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Создание категории'
+        return context
+
+
+class CategoryDetailView(DetailView):
+    template_name = 'main_app/category-details.html'
+    model = Category
+    context_object_name = 'category'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Детали категории'
+        return context
+
+
+class CategoryDeleteView(DeleteView):
+    template_name = 'main_app/category-delete.html'
+    model = Category
+    context_object_name = 'category'
+    success_url = reverse_lazy('main_app:category_list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Удаление категории'
+        return context
+
+
+class CategoryUpdateView(UpdateView):
+    template_name = 'main_app/category-update.html'
+    model = Category
+    fields = ['name', 'slug']
+    context_object_name = 'category'
+
+    def get_success_url(self):
+        return reverse(
+            'main_app:category_detail',
+            kwargs={'slug': self.object.slug}
+        )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Изменение категории'
+        return context
+
+
+class CategoryRecipesView(ListView):
+    model = Recipe
+    template_name = 'main_app/category_recipes.html'
+    context_object_name = 'recipes'
+    paginate_by = 12
+
+    def get_queryset(self):
+        # Получаем slug категории из URL (например, /category/salads/)
+        category_slug = self.kwargs.get('slug')
+        return Recipe.objects.filter(category__slug=category_slug).select_related('category')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        # Добавляем текущую категорию в контекст, чтобы в шаблоне вывести её название
+        category_slug = self.kwargs.get('slug')
+        context['current_category'] = Category.objects.get(slug=category_slug)
+        return context

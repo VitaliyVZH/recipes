@@ -1,0 +1,41 @@
+<!-- templates/main_app/recipe-create.html -->
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} - Детали категории{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+    <link rel="stylesheet" href="{% static 'css/category.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="">
+        <div class="container">
+            <div class="category">
+
+                <h1 class="category__title">Удаление категории: {{ category.name }}</h1>
+                <div class="menu">
+                    <a class="menu__link" href="{% url 'main_app:recipes' %}">
+                        <span>НА ГЛАВНУЮ</span>
+                    </a>
+                    <a class="menu__link" href="{% url 'main_app:category_list' %}">
+                        <span>К СПИСКУ КАТЕГОРИЙ</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <h2>Вы точно хотите удалить категорию: {{ category.name }}</h2>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Удалить</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+{#<script src="{% static 'main_app/js/recipe_create.js' %}"></script>#}
+{% endblock %}
